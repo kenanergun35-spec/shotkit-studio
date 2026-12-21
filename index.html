@@ -1,0 +1,1182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ShotKit Studio — Free App Store &amp; Google Play Screenshot Builder</title>
+<meta name="description" content="Free, ad-free, browser-based screenshot mockup studio for Google Play and App Store with multi-language support, device frames, and bulk ZIP export.">
+<meta name="theme-color" content="#0F1117">
+<meta property="og:title" content="ShotKit Studio">
+<meta property="og:description" content="Create localized Google Play &amp; App Store screenshots right in your browser. Free, no sign-up, no watermarks.">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%236366F1'/%3E%3Cstop offset='1' stop-color='%2310B981'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='8' fill='url(%23g)'/%3E%3Crect x='9' y='5' width='14' height='22' rx='3' fill='none' stroke='%23fff' stroke-width='2.4'/%3E%3Ccircle cx='16' cy='23' r='1.3' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700;800&family=Plus+Jakarta+Sans:wght@500;700;800&family=Poppins:wght@500;700;800&family=Montserrat:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0F1117;--pn:#1A1D27;--in:#232734;--bd:#2E3344;--ac:#6366F1;--ok:#10B981;--dg:#EF4444;--tx:#F3F4F6;--mu:#9CA3AF;color-scheme:dark}
+*{box-sizing:border-box}[hidden]{display:none!important}html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--tx);font:13px/1.4 Inter,system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;display:grid;grid-template-rows:54px 1fr;overflow:hidden}
+header{display:flex;align-items:center;gap:8px;padding:0 14px;background:var(--pn);border-bottom:1px solid var(--bd);overflow-x:auto;white-space:nowrap;scrollbar-width:thin}
+.brand{font-weight:800;font-size:15px;display:flex;align-items:center;gap:8px;margin-right:6px;flex:none}
+.logo{width:22px;height:22px;border-radius:6px;background:linear-gradient(135deg,#6366F1,#10B981);display:inline-flex;align-items:center;justify-content:center}
+.logo:after{content:"";width:9px;height:13px;border:1.8px solid #fff;border-radius:2.5px}
+.sp{flex:1;min-width:8px}header .row{flex-wrap:nowrap}.pl{flex:none}.row{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.b,.pl{background:var(--in);border:1px solid var(--bd);color:var(--tx);border-radius:8px;padding:6px 10px;cursor:pointer;font:inherit;flex:none}
+.b:hover,.pl:hover{border-color:var(--ac)}.b.p,.pl.on{background:var(--ac);border-color:var(--ac);color:#fff}
+.b.d{color:#FCA5A5}.b.d:hover{border-color:var(--dg);color:#fff;background:rgba(239,68,68,.18)}
+.b:disabled{opacity:.38;cursor:not-allowed}.b:disabled:hover{border-color:var(--bd)}.b.p:disabled:hover{border-color:var(--ac)}
+.pl{border-radius:99px;padding:4px 12px;font-weight:700}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,.dz:focus-visible{outline:2px solid var(--ac);outline-offset:1px}
+.dd{position:relative}.mn{display:none;position:fixed;background:var(--pn);border:1px solid var(--bd);border-radius:10px;min-width:240px;padding:5px;z-index:25;box-shadow:0 12px 32px rgba(0,0,0,.45)}
+.mn.on{display:block}.mn button{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;text-align:left;background:none;border:0;color:var(--tx);padding:9px 10px;border-radius:7px;cursor:pointer;font:inherit}
+.mn button:hover{background:var(--in)}.mn .ct{color:var(--mu);font-size:11px}
+main{display:grid;grid-template-columns:258px 1fr 324px;min-height:0}
+aside{background:var(--pn);padding:14px;overflow:auto;min-height:0}#L{border-right:1px solid var(--bd);display:flex;flex-direction:column}#R{border-left:1px solid var(--bd);padding-bottom:0}
+h3{margin:16px 0 8px;font-size:12px;color:var(--mu);font-weight:700;display:flex;justify-content:space-between;align-items:center}h3:first-child{margin-top:0}
+.badge-cnt{background:var(--in);border:1px solid var(--bd);border-radius:99px;padding:1px 7px;font-size:11px;color:var(--tx);font-weight:600}
+select,input[type=text],input[type=number],textarea{width:100%;background:var(--in);border:1px solid var(--bd);color:var(--tx);border-radius:8px;padding:7px 9px;font:inherit}
+textarea{resize:vertical;min-height:54px}input[type=color]{width:100%;height:34px;background:var(--in);border:1px solid var(--bd);border-radius:8px;padding:2px;cursor:pointer}
+input[type=range]{width:100%;accent-color:var(--ac)}label.f{display:block;margin:10px 0 4px;color:var(--mu)}
+label.ck{display:flex;align-items:center;gap:6px;cursor:pointer;color:var(--tx);margin:10px 0 4px}label.ck input{accent-color:var(--ac);cursor:pointer}
+#sl .it{padding:7px 9px;border:1px solid var(--bd);border-radius:8px;margin-bottom:5px;cursor:pointer;background:var(--in);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#sl .it.on{border-color:var(--ac);box-shadow:inset 3px 0 var(--ac)}
+.th{display:grid;grid-template-columns:1fr 1fr;gap:6px}.th button{height:44px;border-radius:8px;border:1px solid var(--bd);color:#fff;cursor:pointer;font:600 11px Inter,system-ui,sans-serif;text-shadow:0 1px 2px rgba(0,0,0,.5);padding:0 6px}
+.th button:hover{border-color:#fff}
+.lfoot{margin-top:auto;padding-top:16px}
+#C{display:grid;grid-template-rows:1fr 48px;min-width:0;min-height:0}
+#strip{display:flex;gap:28px;overflow:auto;padding:24px;align-items:flex-start;background:radial-gradient(rgba(255,255,255,.09) 1px,transparent 1.2px) 0 0/20px 20px}
+.sl{flex:none;border-radius:6px;cursor:pointer;outline:2px solid transparent;outline-offset:6px;line-height:0}.sl.on{outline-color:var(--ac)}.sl.on canvas{cursor:grab;touch-action:none}#strip.nd .sl.on canvas{cursor:default;touch-action:auto}#strip.dg .sl.on canvas{cursor:grabbing}
+.rv{float:right;color:var(--tx);font-weight:600}.sl canvas{border-radius:4px;box-shadow:0 8px 30px rgba(0,0,0,.5)}
+.bar{display:flex;align-items:center;gap:14px;padding:0 16px;background:var(--pn);border-top:1px solid var(--bd);color:var(--mu);overflow-x:auto;white-space:nowrap}.bar input[type=range]{width:130px;vertical-align:middle}
+.tabs{display:flex;gap:4px;margin-bottom:12px;background:var(--in);padding:3px;border-radius:9px}.tabs button{flex:1;background:none;border:0;color:var(--mu);padding:6px;border-radius:7px;cursor:pointer;font:inherit;font-weight:700}.tabs button.on{background:var(--ac);color:#fff}
+.pane{display:none}.pane.on{display:block}
+.dz{border:1.5px dashed var(--bd);border-radius:10px;padding:16px;text-align:center;color:var(--mu);cursor:pointer;background:var(--in);transition:border-color .15s,color .15s}.dz:hover,.dz.ov{border-color:var(--ac);color:var(--tx)}
+.seg{display:flex;gap:4px}.seg button{flex:1}
+.md{position:fixed;inset:0;background:rgba(0,0,0,.68);display:none;align-items:center;justify-content:center;z-index:50;padding:20px}.md.on{display:flex}
+.box{background:var(--pn);border:1px solid var(--bd);border-radius:14px;padding:18px;max-width:100%;max-height:100%;overflow:auto}
+#mxt{max-height:62vh;overflow:auto}#mxt table{border-collapse:separate;border-spacing:0;border-top:1px solid var(--bd);border-left:1px solid var(--bd)}#mxt thead th{position:sticky;top:0;background:var(--pn);z-index:2}#mxt th:first-child,#mxt td:first-child{position:sticky;left:0;background:var(--pn);z-index:1}#mxt thead th:first-child{z-index:3}#mxt th,#mxt td{border-style:solid;border-color:var(--bd);border-width:0 1px 1px 0;padding:6px;vertical-align:top;min-width:210px;text-align:left}#mxt th:first-child,#mxt td:first-child{min-width:56px}
+#mxt td input,#mxt td textarea{margin-bottom:4px;padding:5px 7px}.x{background:none;border:0;color:#f87171;cursor:pointer;font-size:15px}
+#ts{position:fixed;bottom:60px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;gap:6px;z-index:90;pointer-events:none;max-width:92vw}
+#ts div{background:#111827;border:1px solid var(--bd);border-left:3px solid var(--ok);padding:9px 14px;border-radius:8px;box-shadow:0 6px 20px rgba(0,0,0,.4)}
+#ts div.err{border-left-color:var(--dg)}#ts div.warn{border-left-color:#f59e0b}
+#allw{position:sticky;bottom:0;margin-top:6px;padding:20px 0 14px;background:linear-gradient(transparent,var(--pn) 45%)}
+.hint{font-size:11px;color:var(--mu);margin-top:8px;line-height:1.45}
+@media(max-width:980px){body{display:block;overflow:auto}main{display:block}#strip{height:68vh}aside{border:0!important}#C{display:block}.lfoot{padding-top:12px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+<span class="brand"><span class="logo"></span>ShotKit Studio</span>
+<div id="locs" class="row"></div><button class="b" id="addLoc" data-i18n="addLocBtn">+ Locale</button>
+<span class="sp"></span>
+<button class="b" id="un" aria-label="Undo (Ctrl+Z)" title="Undo (Ctrl+Z)">↶</button><button class="b" id="re" aria-label="Redo (Ctrl+Y)" title="Redo (Ctrl+Y)">↷</button>
+<button class="b" id="mx" data-i18n="matrixBtn">Matrix View</button>
+<button class="b" id="sv" data-i18n="saveJsonBtn">Save JSON</button>
+<button class="b" id="ld" data-i18n="loadJsonBtn">Load JSON</button><input type="file" id="jf" accept=".json,application/json" hidden>
+<button class="b" id="uil">Türkçe</button>
+<div class="dd"><button class="b p" id="ex">Export ▾</button><div class="mn" id="exm">
+<button data-x="cur"><span data-i18n="expCur">Current slide (PNG)</span><span class="ct">1 PNG</span></button>
+<button data-x="lang"><span data-i18n="expLang">Active language (ZIP)</span><span class="ct" id="exctL"></span></button>
+<button data-x="all"><span data-i18n="expAll">All languages (ZIP)</span><span class="ct" id="exctA"></span></button>
+</div></div>
+</header>
+<main>
+<aside id="L">
+<h3><span data-i18n="slidesH">Slides</span><span class="badge-cnt" id="scnt">3/8</span></h3>
+<div id="sl"></div>
+<div class="row">
+<button class="b" id="add" data-i18n="addBtn">+ Add</button>
+<button class="b" id="dup" data-i18n="dupBtn">Duplicate</button>
+<button class="b" id="del" data-i18n="delBtn">Delete</button>
+<button class="b" id="up" aria-label="Move up" title="Move up">↑</button>
+<button class="b" id="dn" aria-label="Move down" title="Move down">↓</button>
+</div>
+<h3 data-i18n="canvasSizeH">Canvas size</h3>
+<select id="sz">
+<option value="1080x1920">Google Play 1080×1920</option>
+<option value="1320x2868">App Store 6.9" 1320×2868</option>
+<option value="1290x2796">App Store 6.7" 1290×2796</option>
+<option value="1242x2688">App Store 6.5" 1242×2688</option>
+<option value="1600x2560">Tablet 1600×2560</option>
+<option value="1024x500">Feature Graphic 1024×500</option>
+<option value="1080x1080" data-i18n="sqPreset">Square 1080×1080</option>
+<option value="custom" data-i18n="customPreset">Custom</option>
+</select>
+<div id="cu" class="row" hidden style="margin-top:6px"><input type="number" id="cw" min="200" max="4000" style="width:48%"><input type="number" id="ch" min="200" max="4000" style="width:48%"></div>
+<h3 data-i18n="themesH">Color themes</h3><div id="th" class="th"></div>
+<div class="lfoot">
+<button class="b d" id="rstApp" style="width:100%" data-i18n="resetDemoBtn">Reset to Demo</button>
+<div class="hint" data-i18n="kbHint">Shortcuts: Ctrl+Z/Y undo/redo · Ctrl+S save · ←/→ switch slide</div>
+</div>
+</aside>
+<section id="C">
+<div id="strip"></div>
+<div class="bar">
+<label><span data-i18n="zoomLbl">Zoom</span> <input type="range" id="zm" min="25" max="100"> <b id="zv"></b></label>
+<button class="b" id="fit" data-i18n="fitBtn">Fit Height</button>
+<label class="ck" style="margin:0;color:var(--mu)"><input type="checkbox" id="sf"> <span data-i18n="safeLbl">Safe-zone guide</span></label>
+<span class="sp"></span>
+<span id="dimi" style="font-size:12px"></span>
+</div>
+</section>
+<aside id="R">
+<div class="tabs">
+<button data-tab="c" class="on" data-i18n="tabC">Content</button>
+<button data-tab="d" data-i18n="tabD">Device</button>
+<button data-tab="g" data-i18n="tabG">Background</button>
+</div>
+<div id="insp">
+<div class="pane on" id="p-c">
+<div class="dz" id="dz" tabindex="0" data-i18n="dzText">Drop a PNG, JPG or WebP here, or click to upload</div><input type="file" id="fi" accept="image/png,image/jpeg,image/webp" hidden>
+<div class="row" style="margin-top:6px;justify-content:space-between"><label class="ck" style="margin:0;color:var(--mu)"><input type="checkbox" id="ovl"> <span data-i18n="onlyLangLbl">Only for this language</span></label><button class="b" id="clr" data-i18n="clrBtn">Clear</button></div>
+<div id="imi" style="color:var(--mu);margin-top:6px;font-size:12px"></div>
+<label class="f" data-i18n="headLbl">Headline</label><input type="text" data-t="h">
+<label class="f" data-i18n="subLbl">Subtitle</label><textarea data-t="s"></textarea>
+<label class="f" data-i18n="badgeLbl">Badge / pill text</label><input type="text" data-t="b">
+<label class="f" data-i18n="fontLbl">Font</label><select data-p="font"><option>Inter</option><option>Plus Jakarta Sans</option><option>Poppins</option><option>Montserrat</option></select>
+<label class="f"><span data-i18n="hsLbl">Headline size</span></label><input type="range" data-p="hs" min="40" max="140">
+<label class="f"><span data-i18n="colorLbl">Text color</span></label><input type="color" data-p="color">
+<label class="f" data-i18n="alignLbl">Alignment</label><div class="seg"><button class="b" data-al="left" data-i18n="alL">Left</button><button class="b" data-al="center" data-i18n="alC">Center</button><button class="b" data-al="right" data-i18n="alR">Right</button></div>
+<label class="f" data-i18n="layoutLbl">Layout</label><select data-p="layout"><option value="top" data-i18n="layTop">Text Top</option><option value="bottom" data-i18n="layBot">Text Bottom</option><option value="land" data-i18n="layLand">Landscape</option></select>
+</div>
+<div class="pane" id="p-d">
+<label class="f" data-i18n="devTypeLbl">Device type</label><select data-p="aspect"><option value="phone" data-i18n="devPhone">Phone</option><option value="tablet" data-i18n="devTablet">Tablet</option><option value="auto" data-i18n="devAuto">Auto (match screenshot)</option></select>
+<label class="f" data-i18n="frameLbl">Frame style</label><select data-p="frame"><option value="ti" data-i18n="frTi">Titanium Dark</option><option value="wh" data-i18n="frWh">Minimal White</option><option value="card" data-i18n="frCard">Floating Card</option><option value="frameless" data-i18n="frNone">Frameless Rounded</option><option value="bleed" data-i18n="frBleed">Full Bleed</option></select>
+<div id="bln" hidden style="color:var(--mu);margin-top:6px;font-size:12px" data-i18n="bleedNote">Full Bleed fills the whole canvas, so scale, offset, tilt, shadow, fit and glare are not used.</div>
+<label class="f"><span data-i18n="scaleLbl">Scale</span></label><input type="range" data-p="scale" min="50" max="130">
+<label class="f"><span data-i18n="oxLbl">Offset X</span></label><input type="range" data-p="ox" min="-40" max="40">
+<label class="f"><span data-i18n="oyLbl">Offset Y</span></label><input type="range" data-p="oy" min="-40" max="40">
+<label class="f"><span data-i18n="tiltLbl">Tilt (-12° to +12°)</span></label><input type="range" data-p="tilt" min="-12" max="12">
+<button class="b" id="rst" style="margin-top:10px;padding:4px 10px;font-size:12px" data-i18n="rstPosBtn">Reset position</button>
+<label class="f"><span data-i18n="shadowLbl">Shadow</span></label><input type="range" data-p="shadow" min="0" max="100">
+<label class="f" data-i18n="fitLbl">Image fit</label><select data-p="fit"><option value="cover" data-i18n="fitCov">Cover</option><option value="contain" data-i18n="fitCon">Contain</option></select>
+<label class="ck"><input type="checkbox" data-p="glare"> <span data-i18n="glareLbl">Glass glare</span></label>
+</div>
+<div class="pane" id="p-g">
+<label class="f" data-i18n="bgModeLbl">Mode</label><select data-p="bg.mode"><option value="solid" data-i18n="bgSolid">Solid</option><option value="lin" data-i18n="bgLin">Linear Gradient</option><option value="rad" data-i18n="bgRad">Radial Gradient</option></select>
+<label class="f"><span data-i18n="c1Lbl">Color 1</span></label><input type="color" data-p="bg.c1">
+<label class="f"><span data-i18n="c2Lbl">Color 2</span></label><input type="color" data-p="bg.c2">
+<label class="f"><span data-i18n="angleLbl">Angle</span></label><input type="range" data-p="bg.angle" min="0" max="360">
+<label class="ck"><input type="checkbox" data-p="bg.orbs"> <span data-i18n="orbsLbl">Soft glow orbs</span></label>
+</div>
+</div>
+<div id="allw"><button class="b p" id="all" style="width:100%;padding:10px" data-i18n="applyAllBtn">Apply Style to All Slides</button></div>
+</aside>
+</main>
+<div class="md" id="m-mx"><div class="box" style="width:min(1100px,100%)"><div class="row" style="justify-content:space-between;margin-bottom:10px"><b style="font-size:15px" data-i18n="matrixTitle">Localization Matrix</b><button class="b" data-close data-i18n="closeBtn">Close</button></div>
+<div id="mxt"></div>
+<div class="row" style="margin-top:12px"><input type="text" id="nl" style="width:190px"><button class="b" id="nlb" data-i18n="addLocBtn">+ Locale</button><button class="b" id="cpe" data-i18n="copyEnBtn">Copy Empty Fields from EN</button></div></div></div>
+<div id="ts" aria-live="polite"></div>
+<script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js" crossorigin="anonymous" onerror="void 0"></script>
+<script>
+/* ===== i18n UI ===== */
+const I18N = {
+  en: {
+    pageTitle: 'ShotKit Studio — Free App Store & Google Play Screenshot Builder',
+    uiSwitch: 'Türkçe',
+    addLocBtn: '+ Locale',
+    undoTitle: 'Undo (Ctrl+Z)',
+    redoTitle: 'Redo (Ctrl+Y)',
+    matrixBtn: 'Matrix View',
+    saveJsonBtn: 'Save JSON',
+    loadJsonBtn: 'Load JSON',
+    exportBtn: 'Export ▾',
+    expCur: 'Current slide (PNG)',
+    expLang: 'Active language (ZIP)',
+    expAll: 'All languages (ZIP)',
+    slidesH: 'Slides',
+    addBtn: '+ Add',
+    dupBtn: 'Duplicate',
+    delBtn: 'Delete',
+    upTitle: 'Move up',
+    dnTitle: 'Move down',
+    canvasSizeH: 'Canvas size',
+    sqPreset: 'Square 1080×1080',
+    customPreset: 'Custom',
+    cwPh: 'Width (px)',
+    chPh: 'Height (px)',
+    themesH: 'Color themes',
+    resetDemoBtn: 'Reset to Demo',
+    kbHint: 'Shortcuts: Ctrl+Z/Y undo/redo · Ctrl+S save · ←/→ switch slide',
+    zoomLbl: 'Zoom',
+    fitBtn: 'Fit Height',
+    safeLbl: 'Safe-zone guide',
+    tabC: 'Content',
+    tabD: 'Device',
+    tabG: 'Background',
+    dzText: 'Drop a PNG, JPG or WebP here, or click to upload',
+    onlyLangLbl: 'Only for this language',
+    clrBtn: 'Clear',
+    headLbl: 'Headline',
+    subLbl: 'Subtitle',
+    badgeLbl: 'Badge / pill text',
+    fontLbl: 'Font',
+    hsLbl: 'Headline size',
+    colorLbl: 'Text color',
+    alignLbl: 'Alignment',
+    alL: 'Left',
+    alC: 'Center',
+    alR: 'Right',
+    layoutLbl: 'Layout',
+    layTop: 'Text Top',
+    layBot: 'Text Bottom',
+    layLand: 'Landscape',
+    devTypeLbl: 'Device type',
+    devPhone: 'Phone',
+    devTablet: 'Tablet',
+    devAuto: 'Auto (match screenshot)',
+    frameLbl: 'Frame style',
+    frTi: 'Titanium Dark',
+    frWh: 'Minimal White',
+    frCard: 'Floating Card',
+    frNone: 'Frameless Rounded',
+    frBleed: 'Full Bleed',
+    bleedNote: 'Full Bleed fills the whole canvas, so scale, offset, tilt, shadow, fit and glare are not used.',
+    scaleLbl: 'Scale',
+    oxLbl: 'Offset X',
+    oyLbl: 'Offset Y',
+    tiltLbl: 'Tilt (-12° to +12°)',
+    rstPosBtn: 'Reset position',
+    shadowLbl: 'Shadow',
+    fitLbl: 'Image fit',
+    fitCov: 'Cover',
+    fitCon: 'Contain',
+    glareLbl: 'Glass glare',
+    bgModeLbl: 'Mode',
+    bgSolid: 'Solid',
+    bgLin: 'Linear Gradient',
+    bgRad: 'Radial Gradient',
+    c1Lbl: 'Color 1',
+    c2Lbl: 'Color 2',
+    angleLbl: 'Angle',
+    orbsLbl: 'Soft glow orbs',
+    applyAllBtn: 'Apply Style to All Slides',
+    matrixTitle: 'Localization Matrix',
+    closeBtn: 'Close',
+    nlPh: 'Locale code, e.g. de',
+    copyEnBtn: 'Copy Empty Fields from EN',
+    slideCol: 'Slide',
+    untitled: 'Untitled slide',
+    rmLocTitle: 'Remove locale',
+    imiShared: 'Upload and Clear target the shared screenshot',
+    imiOnly: l => `Upload and Clear target ${l} only`,
+    imiShowingLang: l => ` — showing the ${l} override`,
+    imiShowingShared: ' — showing the shared image',
+    imiShowingDemo: ' — showing demo artwork',
+    themes: ['Indigo Dusk', 'Ocean Teal', 'Sunset Warm', 'Dark Emerald', 'Slate Dark', 'Minimal Light'],
+    tBadLoc: 'Enter a locale code such as de or pt-br',
+    tDupLoc: 'That locale already exists',
+    tAddLoc: l => `Locale ${l} added`,
+    tRmLoc: 'Locale removed — press Ctrl+Z to restore',
+    tCopyEn: n => `${n} empty fields copied from EN`,
+    tImgErr: 'An image could not be loaded — showing demo artwork',
+    tExpFail: 'Export failed — try fewer slides or a smaller canvas',
+    tExpDone: 'PNG downloaded',
+    tZipStart: (w, h) => `Rendering ${w}×${h} slides…`,
+    tZipDone: 'ZIP downloaded',
+    tNoZip: 'ZIP library unavailable offline — downloading PNGs one by one',
+    tExporting: (a, b) => `Exporting ${a}/${b}…`,
+    tZipping: 'Zipping…',
+    tNoSave: 'Autosave unavailable — use Save JSON to keep your work',
+    tBigSave: 'Images are too large to autosave — text and settings saved without them',
+    tProjSaved: 'Project saved',
+    tProjLoaded: 'Project loaded',
+    tBadJson: 'That file is not a valid ShotKit project',
+    tThemeAll: n => `${n} applied to all slides`,
+    tMinSlide: 'Keep at least one slide',
+    tMaxSlide: 'A gallery holds up to 8 slides',
+    tBadFile: 'Use a PNG, JPG or WebP image',
+    tBigFile: 'That image is over 12 MB — pick a smaller one',
+    tImgAdded: 'Screenshot added',
+    tNothingClr: 'Nothing to clear here',
+    tCleared: 'Screenshot cleared',
+    tStyleAll: 'Style applied to all slides',
+    tResetDone: 'Demo project restored',
+    resetConfirm: 'Reset all slides, text, and uploaded screenshots back to the demo project?'
+  },
+  tr: {
+    pageTitle: 'ShotKit Studio — Ücretsiz Mağaza Ekran Görüntüsü Oluşturucu',
+    uiSwitch: 'English',
+    addLocBtn: '+ Dil',
+    undoTitle: 'Geri al (Ctrl+Z)',
+    redoTitle: 'İleri al (Ctrl+Y)',
+    matrixBtn: 'Dil Matrisi',
+    saveJsonBtn: 'JSON Kaydet',
+    loadJsonBtn: 'JSON Yükle',
+    exportBtn: 'Dışa aktar ▾',
+    expCur: 'Aktif slayt (PNG)',
+    expLang: 'Aktif dil (ZIP)',
+    expAll: 'Tüm diller (ZIP)',
+    slidesH: 'Slaytlar',
+    addBtn: '+ Ekle',
+    dupBtn: 'Çoğalt',
+    delBtn: 'Sil',
+    upTitle: 'Yukarı taşı',
+    dnTitle: 'Aşağı taşı',
+    canvasSizeH: 'Tuval boyutu',
+    sqPreset: 'Kare 1080×1080',
+    customPreset: 'Özel',
+    cwPh: 'Genişlik (px)',
+    chPh: 'Yükseklik (px)',
+    themesH: 'Renk temaları',
+    resetDemoBtn: 'Demoya Sıfırla',
+    kbHint: 'Kısayollar: Ctrl+Z/Y geri/ileri · Ctrl+S kaydet · ←/→ slayt değiştir',
+    zoomLbl: 'Yakınlaştır',
+    fitBtn: 'Sığdır',
+    safeLbl: 'Güvenli alan',
+    tabC: 'İçerik',
+    tabD: 'Cihaz',
+    tabG: 'Arka Plan',
+    dzText: 'PNG, JPG veya WebP bırakın ya da seçmek için tıklayın',
+    onlyLangLbl: 'Yalnızca bu dil için',
+    clrBtn: 'Temizle',
+    headLbl: 'Başlık',
+    subLbl: 'Alt başlık',
+    badgeLbl: 'Rozet / etiket metni',
+    fontLbl: 'Yazı tipi',
+    hsLbl: 'Başlık boyutu',
+    colorLbl: 'Yazı rengi',
+    alignLbl: 'Hizalama',
+    alL: 'Sol',
+    alC: 'Orta',
+    alR: 'Sağ',
+    layoutLbl: 'Yerleşim',
+    layTop: 'Metin Üstte',
+    layBot: 'Metin Altta',
+    layLand: 'Yatay',
+    devTypeLbl: 'Cihaz türü',
+    devPhone: 'Telefon',
+    devTablet: 'Tablet',
+    devAuto: 'Otomatik (görsele göre)',
+    frameLbl: 'Çerçeve stili',
+    frTi: 'Koyu Titanyum',
+    frWh: 'Sade Beyaz',
+    frCard: 'Yüzen Kart',
+    frNone: 'Çerçevesiz Yuvarlatılmış',
+    frBleed: 'Tam Ekran',
+    bleedNote: 'Tam Ekran tüm tuvali doldurur; ölçek, konum, eğim, gölge, sığdırma ve parlama kullanılmaz.',
+    scaleLbl: 'Ölçek',
+    oxLbl: 'Yatay Konum (X)',
+    oyLbl: 'Dikey Konum (Y)',
+    tiltLbl: 'Eğim (-12° / +12°)',
+    rstPosBtn: 'Konumu sıfırla',
+    shadowLbl: 'Gölge',
+    fitLbl: 'Görsel sığdırma',
+    fitCov: 'Kapla',
+    fitCon: 'Sığdır',
+    glareLbl: 'Cam yansıması',
+    bgModeLbl: 'Mod',
+    bgSolid: 'Düz Renk',
+    bgLin: 'Doğrusal Geçiş',
+    bgRad: 'Dairesel Geçiş',
+    c1Lbl: 'Renk 1',
+    c2Lbl: 'Renk 2',
+    angleLbl: 'Açı',
+    orbsLbl: 'Yumuşak ışık parıltıları',
+    applyAllBtn: 'Stili Tüm Slaytlara Uygula',
+    matrixTitle: 'Çoklu Dil Matrisi',
+    closeBtn: 'Kapat',
+    nlPh: 'Dil kodu, ör. de',
+    copyEnBtn: 'Boş Alanları EN’den Kopyala',
+    slideCol: 'Slayt',
+    untitled: 'Başlıksız slayt',
+    rmLocTitle: 'Dili kaldır',
+    imiShared: 'Yükle ve Temizle ortak ekran görüntüsünü etkiler',
+    imiOnly: l => `Yükle ve Temizle yalnızca ${l} dilini etkiler`,
+    imiShowingLang: l => ` — ${l} özel görseli gösteriliyor`,
+    imiShowingShared: ' — ortak görsel gösteriliyor',
+    imiShowingDemo: ' — örnek görsel gösteriliyor',
+    themes: ['İndigo Gece', 'Okyanus Yeşili', 'Gün Batımı', 'Koyu Zümrüt', 'Koyu Antrasit', 'Sade Açık'],
+    tBadLoc: 'Geçerli bir dil kodu girin (ör. de veya pt-br)',
+    tDupLoc: 'Bu dil zaten ekli',
+    tAddLoc: l => `${l} dili eklendi`,
+    tRmLoc: 'Dil kaldırıldı — geri almak için Ctrl+Z',
+    tCopyEn: n => `${n} boş alan EN’den kopyalandı`,
+    tImgErr: 'Bir görsel yüklenemedi — örnek görsel gösteriliyor',
+    tExpFail: 'Dışa aktarma başarısız — daha az slayt veya küçük boyut deneyin',
+    tExpDone: 'PNG indirildi',
+    tZipStart: (w, h) => `${w}×${h} slaytlar hazırlanıyor…`,
+    tZipDone: 'ZIP indirildi',
+    tNoZip: 'Çevrimdışı ortamda ZIP kütüphanesi yok — PNG’ler tek tek indiriliyor',
+    tExporting: (a, b) => `Hazırlanıyor ${a}/${b}…`,
+    tZipping: 'ZIP oluşturuluyor…',
+    tNoSave: 'Otomatik kayıt kullanılamıyor — çalışmanızı JSON Kaydet ile saklayın',
+    tBigSave: 'Görseller otomatik kayıt için büyük — metin ve ayarlar görseller olmadan kaydedildi',
+    tProjSaved: 'Proje JSON olarak kaydedildi',
+    tProjLoaded: 'Proje yüklendi',
+    tBadJson: 'Bu dosya geçerli bir ShotKit projesi değil',
+    tThemeAll: n => `${n} teması tüm slaytlara uygulandı`,
+    tMinSlide: 'En az bir slayt kalmalı',
+    tMaxSlide: 'Bir galeride en fazla 8 slayt olabilir',
+    tBadFile: 'PNG, JPG veya WebP görseli seçin',
+    tBigFile: 'Görsel 12 MB sınırını aşıyor — daha küçük bir dosya seçin',
+    tImgAdded: 'Ekran görüntüsü eklendi',
+    tNothingClr: 'Temizlenecek görsel yok',
+    tCleared: 'Ekran görüntüsü temizlendi',
+    tStyleAll: 'Stil tüm slaytlara uygulandı',
+    tResetDone: 'Örnek projeye dönüldü',
+    resetConfirm: 'Tüm slaytlar, metinler ve yüklenen görseller silinip örnek projeye dönülsün mü?'
+  }
+};
+
+/* ===== Config & State ===== */
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const SF = "system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif";
+const FONT_LIST = ['Inter', 'Plus Jakarta Sans', 'Poppins', 'Montserrat'];
+const FONTS = Object.fromEntries(FONT_LIST.map(n => [n, `'${n}',${SF}`]));
+const KEY = 'shotkit_v2', LEGACY_KEY = 'shotkit_v1', UI_KEY = 'shotkit_ui_lang', mem = {};
+const store = {
+  get(k){ try { return localStorage.getItem(k); } catch(e){ return mem[k] ?? null; } },
+  set(k,v){ try { localStorage.setItem(k,v); return true; } catch(e){ mem[k] = v; return false; } },
+  del(k){ try { localStorage.removeItem(k); } catch(e){ delete mem[k]; } }
+};
+
+let uiLang = store.get(UI_KEY);
+if (uiLang !== 'tr' && uiLang !== 'en') {
+  uiLang = (navigator.language || '').toLowerCase().startsWith('tr') ? 'tr' : 'en';
+}
+const L = (k, ...args) => {
+  const v = (I18N[uiLang] && I18N[uiLang][k] !== undefined) ? I18N[uiLang][k] : I18N.en[k];
+  return typeof v === 'function' ? v(...args) : v;
+};
+
+const THEMES = [
+  ['#1e1b4b','#4f46e5','#ffffff'],
+  ['#042f2e','#0d9488','#ffffff'],
+  ['#7c2d12','#f97316','#ffffff'],
+  ['#022c22','#10b981','#ffffff'],
+  ['#0f172a','#334155','#ffffff'],
+  ['#f8fafc','#e2e8f0','#0f172a']
+];
+const mk = o => Object.assign({
+  layout:'top', font:'Inter', hs:84, color:'#ffffff', align:'center', frame:'ti',
+  scale:100, ox:0, oy:0, tilt:0, shadow:60, fit:'cover', aspect:'phone',
+  glare:true, demo:0, img:{}, t:{}, bg:{mode:'lin',c1:'#1e1b4b',c2:'#4f46e5',angle:160,orbs:true}
+}, o);
+const ob = a => ({h:a[0],s:a[1],b:a[2]});
+const DEMO = [
+  [['Match. Pop. Repeat.','Hundreds of handcrafted puzzles that keep your mind sharp.','NEW'],
+   ['Eşleştir. Patlat. Tekrarla.','Zihnini keskin tutan yüzlerce özel bulmaca.','YENİ'],
+   ['Une. Explota. Repite.','Cientos de puzles hechos a mano para mantener tu mente afilada.','NUEVO']],
+  [['Chain Combos for Huge Scores','Trigger cascades and watch the whole board light up.','COMBOS'],
+   ['Kombo Zincirleriyle Dev Skorlar','Zincirleme patlamaları tetikle, tahtanın ışıldamasını izle.','KOMBO'],
+   ['Combos en cadena, puntuaciones enormes','Activa cascadas y mira cómo se ilumina todo el tablero.','COMBOS']],
+  [['Play Offline, Anywhere','No Wi-Fi needed. Your progress syncs when you are back online.','OFFLINE'],
+   ['Çevrimdışı Oyna, Her Yerde','Wi-Fi gerekmez. İlerlemen internete dönünce senkronlanır.','ÇEVRİMDIŞI'],
+   ['Juega sin conexión, donde quieras','No necesitas Wi-Fi. Tu progreso se sincroniza al volver.','SIN CONEXIÓN']]
+];
+const demoSlides = () => DEMO.map((r,i) => mk({demo:i, layout:i===1?'bottom':'top', tilt:[-6,6,0][i], t:{en:ob(r[0]),tr:ob(r[1]),es:ob(r[2])}}));
+const tl = (s,l) => s.t[l] || (s.t[l] = {h:'',s:'',b:''});
+const clamp = (v,a,b,f) => { const n = Number(v); return Number.isFinite(n) ? Math.min(b, Math.max(a, n)) : f; };
+const hx = h => {
+  h = String(h||'').trim();
+  if (/^#[0-9a-f]{3}$/i.test(h)) h = '#' + [...h.slice(1)].map(c => c+c).join('');
+  return /^#[0-9a-f]{6}$/i.test(h) ? h.toLowerCase() : '#6366f1';
+};
+const lum = h => { const n = parseInt(hx(h).slice(1),16); return (.2126*(n>>16)+.7152*(n>>8&255)+.0722*(n&255))/255; };
+const isSafeImg = v => typeof v === 'string' && /^data:image\/(png|jpeg|jpg|webp);base64,/i.test(v);
+const isObj = v => v && typeof v === 'object' && !Array.isArray(v);
+const LOC_RE = /^[a-z]{2,3}(-[a-z]{2})?$/;
+
+function norm(d){
+  if (!isObj(d)) d = {};
+  const dm = mk({});
+  d.locs = [...new Set((Array.isArray(d.locs) ? d.locs : ['en','tr','es']).map(l => String(l).trim().toLowerCase()).filter(l => LOC_RE.test(l)))];
+  if (!d.locs.includes('en')) d.locs.unshift('en');
+  d.slides = (Array.isArray(d.slides) ? d.slides : []).filter(isObj).slice(0,8);
+  if (!d.slides.length) d.slides = demoSlides();
+  d.slides = d.slides.map(s => {
+    const n = Object.assign(mk({}), s);
+    const sb = isObj(s.bg) ? s.bg : {};
+    n.bg = Object.assign({}, dm.bg, sb);
+    n.bg.mode = ['solid','lin','rad'].includes(n.bg.mode) ? n.bg.mode : 'lin';
+    n.bg.c1 = hx(n.bg.c1);
+    n.bg.c2 = hx(n.bg.c2);
+    n.bg.angle = Math.round(clamp(n.bg.angle, 0, 360, 160));
+    n.bg.orbs = !!n.bg.orbs;
+    n.layout = ['top','bottom','land'].includes(n.layout) ? n.layout : 'top';
+    n.font = FONT_LIST.includes(n.font) ? n.font : 'Inter';
+    n.hs = Math.round(clamp(n.hs, 40, 140, 84));
+    n.color = hx(n.color);
+    n.align = ['left','center','right'].includes(n.align) ? n.align : 'center';
+    n.frame = ['ti','wh','card','frameless','bleed'].includes(n.frame) ? n.frame : 'ti';
+    n.scale = Math.round(clamp(n.scale, 50, 130, 100));
+    n.ox = Math.round(clamp(n.ox, -40, 40, 0));
+    n.oy = Math.round(clamp(n.oy, -40, 40, 0));
+    n.tilt = Math.round(clamp(n.tilt, -12, 12, 0));
+    n.shadow = Math.round(clamp(n.shadow, 0, 100, 60));
+    n.fit = ['cover','contain'].includes(n.fit) ? n.fit : 'cover';
+    n.aspect = ['phone','tablet','auto'].includes(n.aspect) ? n.aspect : 'phone';
+    n.glare = !!n.glare;
+    n.demo = Math.round(clamp(n.demo, 0, 2, 0));
+    const safeImg = {};
+    if (isObj(s.img)) Object.entries(s.img).forEach(([k,v]) => { if ((k === '_' || LOC_RE.test(k)) && isSafeImg(v)) safeImg[k] = v; });
+    n.img = safeImg;
+    const safeT = {};
+    if (isObj(s.t)) Object.entries(s.t).forEach(([k,v]) => {
+      if (LOC_RE.test(k) && isObj(v)) safeT[k] = {h:String(v.h||''), s:String(v.s||''), b:String(v.b||'')};
+    });
+    n.t = safeT;
+    d.locs.forEach(l => tl(n,l));
+    return n;
+  });
+  d.W = Math.round(clamp(d.W, 200, 4000, 1080));
+  d.H = Math.round(clamp(d.H, 200, 4000, 1920));
+  d.zoom = Math.round(clamp(d.zoom, 25, 100, 35));
+  if (!d.locs.includes(d.loc)) d.loc = uiLang === 'tr' && d.locs.includes('tr') ? 'tr' : 'en';
+  d.sel = Math.min(Math.max(Math.round(+d.sel || 0), 0), d.slides.length - 1);
+  d.safe = !!d.safe;
+  return d;
+}
+
+const makeDemoState = () => norm({
+  locs:['en','tr','es'],
+  loc: uiLang === 'tr' ? 'tr' : 'en',
+  sel:0, W:1080, H:1920, zoom:35, safe:false, slides:demoSlides()
+});
+
+let S = null;
+try {
+  const r = store.get(KEY) || store.get(LEGACY_KEY);
+  if (r) { const d = JSON.parse(r); if (isObj(d) && Array.isArray(d.slides) && d.slides.length) S = norm(d); }
+} catch(e){}
+if (!S) S = makeDemoState();
+
+const cur = () => S.slides[S.sel];
+const gp = (o,p) => p.split('.').reduce((a,k) => a[k], o);
+const sp = (o,p,v) => { const k = p.split('.'), l = k.pop(); k.reduce((a,x) => a[x], o)[l] = v; };
+const esc = v => String(v || '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ha = (h,a) => { const n = parseInt(hx(h).slice(1),16); return `rgba(${n>>16},${n>>8&255},${n&255},${a})`; };
+function toast(m,t){ const d = document.createElement('div'); d.textContent = m; if (t) d.className = t; $('#ts').appendChild(d); setTimeout(() => d.remove(), 3000); }
+
+/* ===== Localization Matrix ===== */
+function mxb(){
+  let h = `<table><thead><tr><th>${esc(L('slideCol'))}</th>` + S.locs.map(l => `<th>${l.toUpperCase()}${l==='en'?'':` <button class="x" data-rm="${l}" title="${esc(L('rmLocTitle'))}" aria-label="${esc(L('rmLocTitle'))} ${l}">×</button>`}</th>`).join('') + '</tr></thead><tbody>';
+  S.slides.forEach((s,i) => {
+    h += `<tr><td>${i+1}</td>` + S.locs.map(l => {
+      const t = tl(s,l);
+      return '<td>' + [['h',L('headLbl')],['s',L('subLbl')],['b',L('badgeLbl')]].map(([k,p]) =>
+        k === 's'
+          ? `<textarea rows="2" data-i="${i}" data-l="${l}" data-k="${k}" placeholder="${esc(p)}">${esc(t[k])}</textarea>`
+          : `<input type="text" data-i="${i}" data-l="${l}" data-k="${k}" placeholder="${esc(p)}" value="${esc(t[k])}">`
+      ).join('') + '</td>';
+    }).join('') + '</tr>';
+  });
+  $('#mxt').innerHTML = h + '</tbody></table>';
+}
+function addLocale(){
+  const c = $('#nl').value.trim().toLowerCase();
+  if (!LOC_RE.test(c)) return toast(L('tBadLoc'),'err');
+  if (S.locs.includes(c)) return toast(L('tDupLoc'),'warn');
+  pushH();
+  S.locs.push(c); S.slides.forEach(s => tl(s,c));
+  $('#nl').value = ''; mxb(); renderLocs(); updExpCnt(); save(); toast(L('tAddLoc', c.toUpperCase()));
+}
+function removeLocale(l){
+  if (l === 'en') return;
+  pushH(); skipImg = false;
+  S.locs = S.locs.filter(x => x !== l);
+  S.slides.forEach(s => { delete s.t[l]; delete s.img[l]; });
+  if (S.loc === l) S.loc = 'en';
+  mxb(); renderLocs(); updExpCnt(); ovr(); sync(); draw(); save(); toast(L('tRmLoc'));
+}
+function copyEmpty(){
+  let n = 0;
+  S.slides.forEach(s => {
+    const e = tl(s,'en');
+    S.locs.forEach(l => {
+      if (l === 'en') return;
+      const t = tl(s,l);
+      ['h','s','b'].forEach(k => { if (!t[k] && e[k]) n++; });
+    });
+  });
+  if (!n) return toast(L('tCopyEn', 0));
+  pushH();
+  S.slides.forEach(s => {
+    const e = tl(s,'en');
+    S.locs.forEach(l => {
+      if (l === 'en') return;
+      const t = tl(s,l);
+      ['h','s','b'].forEach(k => { if (!t[k] && e[k]) t[k] = e[k]; });
+    });
+  });
+  mxb(); draw(); sync(); save(); toast(L('tCopyEn', n));
+}
+
+/* ===== Canvas Renderer ===== */
+function rr(c,x,y,w,h,r){ r = Math.max(0, Math.min(r, w/2, h/2)); c.beginPath(); c.moveTo(x+r,y); c.arcTo(x+w,y,x+w,y+h,r); c.arcTo(x+w,y+h,x,y+h,r); c.arcTo(x,y+h,x,y,r); c.arcTo(x,y,x+w,y,r); c.closePath(); }
+const IM = new Map(), IP = new Map(), BAD = new Set();
+function preload(src){
+  if (!src) return Promise.resolve();
+  if (!IP.has(src)) IP.set(src, new Promise(r => {
+    const i = new Image();
+    i.onload = () => { IM.set(src,i); r(); };
+    i.onerror = () => { if (!BAD.has(src)) toast(L('tImgErr'),'warn'); BAD.add(src); r(); };
+    i.src = src;
+  }));
+  return IP.get(src);
+}
+function getImg(src){ if (!src || BAD.has(src)) return null; if (IM.has(src)) return IM.get(src); preload(src).then(draw); return null; }
+function bg(c,W,H,b){
+  if (b.mode === 'solid') c.fillStyle = b.c1;
+  else if (b.mode === 'lin') {
+    const a = b.angle*Math.PI/180, d = Math.hypot(W,H)/2, dx = Math.sin(a)*d, dy = -Math.cos(a)*d;
+    const g = c.createLinearGradient(W/2-dx,H/2-dy,W/2+dx,H/2+dy);
+    g.addColorStop(0,b.c1); g.addColorStop(1,b.c2); c.fillStyle = g;
+  } else {
+    const g = c.createRadialGradient(W/2,H*.35,0,W/2,H*.35,Math.max(W,H)*.8);
+    g.addColorStop(0,b.c2); g.addColorStop(1,b.c1); c.fillStyle = g;
+  }
+  c.fillRect(0,0,W,H);
+  if (b.orbs) [[.15,.2,.5,b.c2],[.9,.78,.55,'#ffffff']].forEach(([x,y,r,col]) => {
+    const g = c.createRadialGradient(W*x,H*y,0,W*x,H*y,Math.max(W,H)*r);
+    g.addColorStop(0,ha(col,.38)); g.addColorStop(1,ha(col,0)); c.fillStyle = g; c.fillRect(0,0,W,H);
+  });
+}
+function wrap(c,txt,mw){
+  const out = [];
+  String(txt).split('\n').forEach(p => {
+    let ln = '';
+    p.split(/\s+/).filter(Boolean).forEach(w => {
+      const tst = ln ? ln + ' ' + w : w;
+      if (c.measureText(tst).width <= mw) { ln = tst; return; }
+      if (ln) { out.push(ln); ln = ''; }
+      while (c.measureText(w).width > mw && w.length > 1) {
+        let i = w.length;
+        while (i > 1 && c.measureText(w.slice(0,i)).width > mw) i--;
+        out.push(w.slice(0,i)); w = w.slice(i);
+      }
+      ln = w;
+    });
+    if (ln) out.push(ln);
+  });
+  return out;
+}
+function T(c,s,t,ref,x,y,mw,dr){
+  const fs = s.hs*ref/1080, f = FONTS[s.font] || FONTS.Inter, al = s.align, ax = al==='left'?x:al==='right'?x+mw:x+mw/2;
+  c.textAlign = al; c.textBaseline = 'top'; c.fillStyle = s.color; let cy = y;
+  if (t.b) {
+    const bs = fs*.35, ph = bs*1.9;
+    c.font = `700 ${bs}px ${f}`;
+    const pw = c.measureText(t.b).width + bs*1.8, bx = al==='left'?x:al==='right'?x+mw-pw:x+(mw-pw)/2;
+    if (dr) {
+      c.globalAlpha = .16; rr(c,bx,cy,pw,ph,ph/2); c.fill();
+      c.globalAlpha = .32; c.strokeStyle = s.color; c.lineWidth = Math.max(1,fs*.012); c.stroke();
+      c.globalAlpha = 1; c.textAlign = 'left'; c.textBaseline = 'middle';
+      c.fillText(t.b,bx+bs*.9,cy+ph/2+bs*.03);
+      c.textAlign = al; c.textBaseline = 'top';
+    }
+    cy += ph + fs*.35;
+  }
+  if (t.h) { c.font = `800 ${fs}px ${f}`; wrap(c,t.h,mw).forEach(l => { if (dr) c.fillText(l,ax,cy); cy += fs*1.12; }); }
+  if (t.s) {
+    cy += fs*.22; const ss = fs*.4; c.font = `500 ${ss}px ${f}`;
+    if (dr) c.globalAlpha = .82;
+    wrap(c,t.s,mw).forEach(l => { if (dr) c.fillText(l,ax,cy); cy += ss*1.4; });
+    c.globalAlpha = 1;
+  }
+  return cy - y;
+}
+const DS = {
+  en:{sc:'Score',n:'12,480',cb:'COMBO',map:'World map'},
+  tr:{sc:'Skor',n:'12.480',cb:'KOMBO',map:'Dünya haritası'},
+  es:{sc:'Puntos',n:'12.480',cb:'COMBO',map:'Mapa del mundo'}
+};
+function demo(c,x,y,w,h,v,loc){
+  const Lc = DS[loc] || DS.en;
+  c.save(); c.translate(x,y); const u = w/100, P = ['#f43f5e','#f59e0b','#10b981','#38bdf8','#a78bfa'];
+  const g = c.createLinearGradient(0,0,0,h); g.addColorStop(0,'#2b2a6e'); g.addColorStop(1,'#0f1030'); c.fillStyle = g; c.fillRect(0,0,w,h);
+  c.fillStyle = '#fff'; c.textBaseline = 'top'; c.textAlign = 'left'; c.font = `800 ${u*6.5}px ${SF}`;
+  c.fillText(v===2?Lc.map:Lc.sc+' '+Lc.n,u*8,h*.085);
+  if (v < 2) {
+    const n = 6, cl = (w-u*16)/n, ox = u*8, oy = h*.17;
+    const rows = Math.max(4,Math.floor((h*.72)/cl));
+    for (let r = 0; r < rows; r++) for (let q = 0; q < n; q++) {
+      const X = ox+q*cl+u*.8, Y = oy+r*cl+u*.8;
+      c.fillStyle = P[(r*3+q*2+v+(r*q)%3)%5]; rr(c,X,Y,cl-u*1.6,cl-u*1.6,u*3.2); c.fill();
+      c.fillStyle = 'rgba(255,255,255,.28)'; rr(c,X+u*1.4,Y+u*1.2,cl*.4,u*1.8,u); c.fill();
+      if (v === 1 && r === Math.min(4,rows-1)) { c.strokeStyle = '#fff'; c.lineWidth = u*.9; rr(c,X,Y,cl-u*1.6,cl-u*1.6,u*3.2); c.stroke(); }
+    }
+    if (v === 1) { c.textAlign = 'center'; c.fillStyle = '#fde047'; c.font = `900 ${u*13}px ${SF}`; c.fillText('x4 '+Lc.cb,w/2,oy+cl*rows+u*3); }
+    else { c.fillStyle = 'rgba(255,255,255,.18)'; rr(c,u*8,h*.93,w-u*16,u*3.5,u*2); c.fill(); c.fillStyle = '#10b981'; rr(c,u*8,h*.93,(w-u*16)*.62,u*3.5,u*2); c.fill(); }
+  } else {
+    const pts = [...Array(8)].map((_,i) => [w/2+Math.sin(i*1.1)*w*.28, h*.86-i*h*.095]);
+    c.strokeStyle = 'rgba(255,255,255,.35)'; c.lineWidth = u*1.4; c.beginPath(); pts.forEach((p,i) => i ? c.lineTo(p[0],p[1]) : c.moveTo(p[0],p[1])); c.stroke();
+    c.textAlign = 'center'; c.textBaseline = 'middle';
+    pts.forEach((p,i) => { c.fillStyle = i<5?P[i%5]:'#4b4f7a'; c.beginPath(); c.arc(p[0],p[1],u*6,0,7); c.fill(); c.fillStyle = '#fff'; c.font = `800 ${u*5}px ${SF}`; c.fillText(i+1,p[0],p[1]); });
+  }
+  c.restore();
+}
+function drawImg(c,im,x,y,w,h,fit,s,loc){
+  if (!im) { demo(c,x,y,w,h,s.demo||0,loc); return; }
+  const k = (fit==='contain'?Math.min:Math.max)(w/im.width,h/im.height), iw = im.width*k, ih = im.height*k;
+  c.drawImage(im,x+(w-iw)/2,y+(h-ih)/2,iw,ih);
+}
+function dev(c,s,cx,cy,dw,dh,img,loc){
+  const f = s.frame, x = -dw/2, y = -dh/2, m = f==='ti'||f==='wh', tab = dw/dh > .56;
+  const bz = m?dw*(tab?.022:.032):f==='card'?dw*.03:0;
+  const R = m?dw*(tab?.07:.15):f==='card'?dw*.07:dw*.09, sh = s.shadow/100;
+  c.save(); c.translate(cx,cy); c.rotate(s.tilt*Math.PI/180);
+  c.save(); c.shadowColor = `rgba(0,0,0,${sh*.65})`; c.shadowBlur = dw*.16*sh; c.shadowOffsetY = dw*.06*sh;
+  if (f === 'ti') {
+    const g = c.createLinearGradient(x,y,x+dw,y+dh);
+    g.addColorStop(0,'#4a4d57'); g.addColorStop(.5,'#1b1c21'); g.addColorStop(1,'#3a3d46'); c.fillStyle = g;
+  } else c.fillStyle = f==='wh'?'#f4f4f6':f==='card'?'#ffffff':'#0b0b10';
+  rr(c,x,y,dw,dh,R); c.fill(); c.restore();
+  if (m) {
+    c.strokeStyle = f==='ti'?'#9aa0ad':'#cfd1d8'; c.lineWidth = dw*.006; rr(c,x+dw*.003,y+dw*.003,dw*.994,dh-dw*.006,R); c.stroke();
+    c.fillStyle = f==='ti'?'#5a5d68':'#d6d7dd';
+    [[.16,.05],[.25,.09],[.37,.09]].forEach(([a,b]) => { rr(c,x-dw*.01,y+dh*a,dw*.012,dh*b,dw*.006); c.fill(); });
+    rr(c,x+dw-dw*.002,y+dh*.27,dw*.012,dh*.12,dw*.006); c.fill();
+  }
+  const sx = x+bz, sy = y+bz, sw = dw-bz*2, sh2 = dh-bz*2, sr = R-bz;
+  c.save(); rr(c,sx,sy,sw,sh2,sr); c.clip(); c.fillStyle = '#0b0b10'; c.fillRect(sx,sy,sw,sh2);
+  drawImg(c,img,sx,sy,sw,sh2,s.fit,s,loc);
+  if (m && !tab) { c.fillStyle = '#000'; rr(c,sx+sw*.35,sy+sw*.035,sw*.3,sw*.085,sw*.043); c.fill(); }
+  if (s.glare) {
+    const g = c.createLinearGradient(sx,sy,sx+sw*.6,sy+sh2*.3);
+    g.addColorStop(0,'rgba(255,255,255,.2)'); g.addColorStop(1,'rgba(255,255,255,0)');
+    c.fillStyle = g; c.beginPath(); c.moveTo(sx,sy); c.lineTo(sx+sw*.8,sy); c.lineTo(sx,sy+sh2*.42); c.closePath(); c.fill();
+  }
+  c.restore();
+  if (m && tab) { c.fillStyle = '#000'; c.beginPath(); c.arc(0,y+bz/2,bz*.22,0,7); c.fill(); }
+  if (m) { c.strokeStyle = 'rgba(0,0,0,.7)'; c.lineWidth = dw*.004; rr(c,sx,sy,sw,sh2,sr); c.stroke(); }
+  c.restore();
+}
+function ratio(s,img){
+  if (s.aspect === 'tablet') return .68;
+  if (s.aspect === 'auto' && img) return Math.min(.85,Math.max(.42,img.width/img.height));
+  return .462;
+}
+function render(c,W,H,s,loc,o){
+  o = o || {}; c.save();
+  const t = s.t[loc] || {}, img = getImg(s.img[loc] || s.img._), land = s.layout === 'land', ref = Math.min(W,H*1.08), pad = W*.07;
+  bg(c,W,H,s.bg);
+  const tw = land ? W*.44 : W-pad*2, th = T(c,s,t,ref,0,0,tw,0);
+  let ty, dTop, dH, cx = W/2;
+  if (land) { ty = (H-th)/2; dH = H*1.04*s.scale/100; dTop = (H-dH)/2; cx = W*.74; }
+  else if (s.layout === 'top') { ty = H*.06; dTop = ty+th+H*.03; dH = (H-dTop)*1.06*s.scale/100; }
+  else { ty = H*.95-th; dH = (ty-H*.03)*1.06*s.scale/100; dTop = ty-H*.03-dH; }
+  const ar = ratio(s,img), mx = W*(land?.5:.88); dH = Math.max(dH,H*.14); let dw = dH*ar;
+  if (dw > mx) { dw = mx; dH = dw/ar; }
+  if (s.layout === 'bottom') dTop = ty-H*.03-dH;
+  else if (land) dTop = (H-dH)/2;
+  if (s.frame === 'bleed') {
+    drawImg(c,img,0,0,W,H,'cover',s,loc);
+    const g = land ? c.createLinearGradient(0,0,W*.6,0) : s.layout==='top' ? c.createLinearGradient(0,0,0,ty+th+H*.12) : c.createLinearGradient(0,H,0,ty-H*.12);
+    const lt = lum(s.color) < .5;
+    g.addColorStop(0,lt?'rgba(255,255,255,.78)':'rgba(0,0,0,.72)'); g.addColorStop(1,lt?'rgba(255,255,255,0)':'rgba(0,0,0,0)');
+    c.fillStyle = g; c.fillRect(0,0,W,H);
+  } else {
+    dev(c,s,cx+s.ox*W/100,dTop+dH/2+s.oy*H/100,dw,dH,img,loc);
+  }
+  T(c,s,t,ref,pad,ty,tw,1);
+  if (o.safe) {
+    c.strokeStyle = '#10B981'; c.lineWidth = Math.max(2,W/400);
+    c.setLineDash([W/60,W/90]); c.strokeRect(W*.06,H*.05,W*.88,H*.9); c.setLineDash([]);
+  }
+  c.restore();
+}
+
+/* ===== Offscreen Exporter ===== */
+let exporting = false;
+async function runExport(fn){
+  if (exporting) return;
+  exporting = true; const b = $('#ex'); b.disabled = true;
+  try { await fn(); }
+  catch(e){ toast(L('tExpFail'),'err'); }
+  finally { exporting = false; b.disabled = false; b.textContent = L('exportBtn'); }
+}
+const sleep = ms => new Promise(r => setTimeout(r,ms));
+function dl(blob,name){
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob); a.download = name;
+  document.body.appendChild(a); a.click();
+  setTimeout(() => { a.remove(); URL.revokeObjectURL(a.href); }, 5000);
+}
+async function renderBlob(s,loc){
+  try { for (const w of [500,700,800]) await document.fonts.load(`${w} 40px "${s.font}"`,'AaĞğİıŞşÖöÜüÇç'); } catch(e){}
+  await preload(s.img[loc] || s.img._);
+  const cv = document.createElement('canvas'); cv.width = S.W; cv.height = S.H;
+  render(cv.getContext('2d'),S.W,S.H,s,loc,{safe:false});
+  return new Promise(r => cv.toBlob(r,'image/png'));
+}
+const fname = (i,l) => `slide_${String(i+1).padStart(2,'0')}_${l}.png`;
+async function exportSlide(){
+  $('#ex').textContent = L('tExporting', 1, 1);
+  dl(await renderBlob(cur(),S.loc), fname(S.sel,S.loc));
+  toast(L('tExpDone'));
+}
+async function exportZip(all){
+  toast(L('tZipStart', S.W, S.H));
+  const files = [], tot = (all ? S.locs.length : 1) * S.slides.length;
+  for (const l of all ? S.locs : [S.loc]) {
+    for (let i = 0; i < S.slides.length; i++) {
+      $('#ex').textContent = L('tExporting', files.length+1, tot);
+      files.push({name:(all?l.toUpperCase()+'/':'')+fname(i,l), blob:await renderBlob(S.slides[i],l)});
+    }
+  }
+  if (typeof JSZip !== 'undefined') {
+    const z = new JSZip(); files.forEach(f => z.file(f.name,f.blob));
+    $('#ex').textContent = L('tZipping');
+    dl(await z.generateAsync({type:'blob'}), all ? 'shotkit_all_languages.zip' : `shotkit_${S.loc}.zip`);
+    toast(L('tZipDone'));
+  } else {
+    toast(L('tNoZip'),'warn');
+    for (const f of files) { dl(f.blob,f.name.replace('/','_')); await sleep(350); }
+  }
+}
+
+/* ===== Persistence ===== */
+let svT, warned = false, skipImg = false, dead = false;
+const big = () => S.slides.reduce((a,s) => a + Object.values(s.img).reduce((b,v) => b + (v ? v.length : 0),0),0) > 3.5e6;
+function save(){
+  commit(); clearTimeout(svT);
+  svT = setTimeout(() => {
+    const b = big(); if (!b && !skipImg) warned = false;
+    if (!skipImg && !b && store.set(KEY,JSON.stringify(S))) return;
+    skipImg = true;
+    const ok = store.set(KEY,JSON.stringify({...S, slides:S.slides.map(s => ({...s, img:{}}))}));
+    if (!ok) { if (!dead) { dead = true; toast(L('tNoSave'),'warn'); } }
+    else if (!warned) { warned = true; toast(L('tBigSave'),'warn'); }
+  }, 400);
+}
+function saveJSON(){ dl(new Blob([JSON.stringify(S, null, 2)],{type:'application/json'}),'shotkit_project.json'); toast(L('tProjSaved')); }
+function loadJSON(f){
+  if (!f) return; const r = new FileReader();
+  r.onload = () => {
+    try {
+      const d = JSON.parse(r.result);
+      if (!isObj(d) || !Array.isArray(d.slides) || !d.slides.length) throw 0;
+      S = norm(d); BAD.clear(); skipImg = false; warned = false; HST = [snap()]; hi = 0; updUR(); full();
+      toast(L('tProjLoaded'));
+    } catch(e){ toast(L('tBadJson'),'err'); }
+  };
+  r.readAsText(f);
+}
+
+/* ===== UI Controller ===== */
+let rq = 0;
+function applyUI(){
+  document.documentElement.lang = uiLang;
+  document.title = L('pageTitle');
+  $$('[data-i18n]').forEach(el => { el.textContent = L(el.dataset.i18n); });
+  $('#uil').textContent = L('uiSwitch');
+  $('#ex').textContent = exporting ? $('#ex').textContent : L('exportBtn');
+  $('#un').title = $('#un').ariaLabel = L('undoTitle');
+  $('#re').title = $('#re').ariaLabel = L('redoTitle');
+  $('#up').title = $('#up').ariaLabel = L('upTitle');
+  $('#dn').title = $('#dn').ariaLabel = L('dnTitle');
+  $('#nl').placeholder = L('nlPh');
+  $('#cw').placeholder = L('cwPh');
+  $('#ch').placeholder = L('chPh');
+  renderThemes();
+  renderList();
+  updExpCnt();
+  imi();
+  if ($('#m-mx').classList.contains('on')) mxb();
+}
+function updExpCnt(){
+  $('#exctL').textContent = `${S.slides.length} PNG`;
+  $('#exctA').textContent = `${S.slides.length * S.locs.length} PNG`;
+  $('#scnt').textContent = `${S.slides.length}/8`;
+  $('#dimi').textContent = `${S.W}×${S.H} px`;
+}
+function draw(){
+  if (rq) return;
+  rq = requestAnimationFrame(() => {
+    rq = 0;
+    $$('#strip canvas').forEach((cv,i) => {
+      if (!S.slides[i]) return;
+      const c = cv.getContext('2d'), k = cv.width/S.W;
+      c.setTransform(k,0,0,k,0,0);
+      render(c,S.W,S.H,S.slides[i],S.loc,{safe:S.safe});
+    });
+  });
+}
+function build(){
+  const st = $('#strip'); st.innerHTML = '';
+  const {h:dh,k} = csz(), d = Math.min(window.devicePixelRatio||1,2);
+  S.slides.forEach((s,i) => {
+    const w = document.createElement('div'); w.className = 'sl' + (i===S.sel?' on':'');
+    const cv = document.createElement('canvas');
+    cv.width = Math.round(S.W*k*d); cv.height = Math.round(dh*d);
+    cv.style.width = S.W*k + 'px'; cv.style.height = dh + 'px';
+    w.appendChild(cv); w.onclick = () => sel(i); st.appendChild(w);
+  });
+  draw();
+}
+function csz(){ const m = Math.max(S.W,S.H), h = S.zoom*10*S.H/m, w = S.zoom*10*S.W/m; return {w,h,k:h/S.H}; }
+function zoomTo(px){
+  const {h:dh,k} = csz(), d = Math.min(window.devicePixelRatio||1,2);
+  $$('#strip canvas').forEach(cv => {
+    cv.style.width = S.W*k + 'px'; cv.style.height = dh + 'px';
+    if (px) { cv.width = Math.round(S.W*k*d); cv.height = Math.round(dh*d); }
+  });
+  if (px) draw();
+}
+let zt;
+function renderLocs(){
+  $('#locs').innerHTML = S.locs.map(l => `<button class="pl${l===S.loc?' on':''}" data-l="${l}">${l.toUpperCase()}</button>`).join('');
+}
+function renderThemes(){
+  const names = L('themes');
+  $('#th').innerHTML = THEMES.map((t,i) => `<button data-th="${i}" style="background:linear-gradient(135deg,${t[0]},${t[1]});${i===5?'color:#0f172a;text-shadow:none':''}">${esc(names[i])}</button>`).join('');
+}
+function renderList(){
+  $('#sl').innerHTML = S.slides.map((s,i) => `<div class="it${i===S.sel?' on':''}" data-i="${i}">${i+1}. ${esc((s.t[S.loc]||{}).h || L('untitled'))}</div>`).join('');
+  $('#scnt').textContent = `${S.slides.length}/8`;
+}
+const UN = {tilt:'°','bg.angle':'°',scale:'%',ox:'%',oy:'%',shadow:'%',hs:'px'};
+function rv(e){
+  const l = e.previousElementSibling; if (!l) return;
+  let o = l.querySelector('.rv');
+  if (!o) { o = document.createElement('b'); o.className = 'rv'; l.appendChild(o); }
+  o.textContent = e.value + (UN[e.dataset.p] || '');
+}
+function ovr(){ $('#ovl').checked = !!cur().img[S.loc]; imi(); }
+function imi(){
+  const s = cur(), Lc = S.loc.toUpperCase(), o = $('#ovl').checked;
+  $('#imi').textContent = (o ? L('imiOnly', Lc) : L('imiShared')) +
+    (s.img[S.loc] ? L('imiShowingLang', Lc) : s.img._ ? L('imiShowingShared') : L('imiShowingDemo'));
+}
+function sync(){
+  const s = cur(), t = tl(s,S.loc);
+  $$('#R [data-p]').forEach(e => {
+    const v = gp(s,e.dataset.p);
+    if (e.type === 'checkbox') e.checked = !!v; else e.value = v;
+    if (e.type === 'range' || e.type === 'color') rv(e);
+  });
+  $$('#R [data-t]').forEach(e => e.value = t[e.dataset.t] || '');
+  $$('#R [data-al]').forEach(e => e.classList.toggle('p',s.align === e.dataset.al));
+  imi();
+  const bl = s.frame === 'bleed';
+  $('#bln').hidden = !bl; $('#rst').disabled = bl; $('#strip').classList.toggle('nd',bl);
+  ['scale','ox','oy','tilt','shadow','fit','glare','aspect'].forEach(k => {
+    const e = $(`#R [data-p="${k}"]`), w = e.type === 'checkbox' ? e.parentElement : e.previousElementSibling;
+    e.disabled = bl; e.style.opacity = w.style.opacity = bl ? .4 : 1;
+  });
+  const key = S.W+'x'+S.H;
+  $('#sz').value = [...$('#sz').options].some(o => o.value === key) ? key : 'custom';
+  $('#cu').hidden = $('#sz').value !== 'custom';
+  $('#cw').value = S.W; $('#ch').value = S.H;
+  $('#zm').value = S.zoom; $('#zv').textContent = S.zoom + '%'; $('#sf').checked = S.safe;
+  updExpCnt();
+}
+function sel(i){ S.sel = Math.min(Math.max(i,0),S.slides.length-1); $$('.sl').forEach((e,j) => e.classList.toggle('on',j===S.sel)); renderList(); ovr(); sync(); }
+function loadFonts(l){ if (!document.fonts) return; Promise.all([...new Set(l)].flatMap(f => [500,700,800].map(w => document.fonts.load(`${w} 40px "${f}"`,'AaĞğİıŞşÖöÜüÇç').catch(() => 0)))).then(draw); }
+function full(){ renderLocs(); renderList(); build(); ovr(); sync(); loadFonts(S.slides.map(s => s.font)); save(); }
+function setSize(w,h,fp){
+  pushH();
+  const pv = S.W+'x'+S.H;
+  S.W = Math.round(clamp(w,200,4000,1080));
+  S.H = Math.round(clamp(h,200,4000,1920));
+  S.slides.forEach(s => {
+    if (S.H < S.W && s.layout !== 'land') s.layout = 'land';
+    else if (S.H >= S.W && s.layout === 'land') s.layout = 'top';
+    if (fp) {
+      if (S.W+'x'+S.H === '1600x2560') s.aspect = 'tablet';
+      else if (pv === '1600x2560' && s.aspect === 'tablet') s.aspect = 'phone';
+    }
+  });
+  full();
+}
+function file(f){
+  if (!f) return;
+  if (!/^image\/(png|jpe?g|webp)$/i.test(f.type)) return toast(L('tBadFile'),'err');
+  if (f.size > 12e6) return toast(L('tBigFile'),'err');
+  const r = new FileReader();
+  r.onload = () => {
+    if (!isSafeImg(r.result)) return toast(L('tBadFile'),'err');
+    pushH();
+    cur().img[$('#ovl').checked ? S.loc : '_'] = r.result;
+    sync(); draw(); save(); toast(L('tImgAdded'));
+  };
+  r.readAsDataURL(f);
+}
+function newSlide(src){
+  if (S.slides.length >= 8) return toast(L('tMaxSlide'),'warn');
+  pushH();
+  const n = JSON.parse(JSON.stringify(src || cur()));
+  if (!src) { n.img = {}; Object.keys(n.t).forEach(l => n.t[l] = {h:'',s:'',b:''}); n.demo = S.slides.length % 3; }
+  S.slides.splice(S.sel+1,0,n); S.sel++; full();
+}
+function move(d){
+  const j = S.sel+d; if (j < 0 || j >= S.slides.length) return;
+  pushH(); [S.slides[S.sel],S.slides[j]] = [S.slides[j],S.slides[S.sel]]; S.sel = j; full();
+}
+function closeAll(){ $$('.md').forEach(m => m.classList.remove('on')); $('#exm').classList.remove('on'); }
+
+$('#uil').onclick = () => { uiLang = uiLang === 'tr' ? 'en' : 'tr'; store.set(UI_KEY, uiLang); applyUI(); };
+$('#locs').onclick = e => { const l = e.target.dataset.l; if (l) { S.loc = l; renderLocs(); renderList(); ovr(); sync(); draw(); save(); } };
+$('#sl').onclick = e => { const i = e.target.dataset.i; if (i != null) sel(+i); };
+$('#th').onclick = e => {
+  const i = e.target.dataset.th; if (i == null) return;
+  pushH(); const t = THEMES[i];
+  S.slides.forEach(s => { Object.assign(s.bg,{mode:'lin',c1:t[0],c2:t[1]}); s.color = t[2]; });
+  sync(); draw(); save(); toast(L('tThemeAll', L('themes')[i]));
+};
+$('#add').onclick = () => newSlide();
+$('#dup').onclick = () => newSlide(JSON.parse(JSON.stringify(cur())));
+$('#del').onclick = () => { if (S.slides.length < 2) return toast(L('tMinSlide'),'warn'); pushH(); skipImg = false; S.slides.splice(S.sel,1); S.sel = Math.max(0,S.sel-1); full(); };
+$('#up').onclick = () => move(-1); $('#dn').onclick = () => move(1);
+$('#sz').onchange = e => { if (e.target.value === 'custom') { $('#cu').hidden = false; return; } const [w,h] = e.target.value.split('x'); setSize(w,h,1); };
+$('#cw').onchange = $('#ch').onchange = () => setSize($('#cw').value,$('#ch').value);
+$('#zm').oninput = e => { S.zoom = +e.target.value; $('#zv').textContent = S.zoom + '%'; zoomTo(false); clearTimeout(zt); zt = setTimeout(() => zoomTo(true),150); save(); };
+$('#fit').onclick = () => {
+  const st = $('#strip'), m = Math.max(S.W,S.H);
+  S.zoom = Math.min(100,Math.max(25,Math.floor(Math.min((st.clientHeight-56)*m/(S.H*10),(st.clientWidth-64)*m/(S.W*10)))));
+  $('#zm').value = S.zoom; $('#zv').textContent = S.zoom + '%'; zoomTo(true); save();
+};
+$('#sf').onchange = e => { S.safe = e.target.checked; draw(); save(); };
+$('#rstApp').onclick = () => {
+  if (!confirm(L('resetConfirm'))) return;
+  store.del(KEY); store.del(LEGACY_KEY);
+  S = makeDemoState(); BAD.clear(); skipImg = false; warned = false;
+  HST = [snap()]; hi = 0; updUR(); full(); toast(L('tResetDone'));
+};
+$$('.tabs button').forEach(b => b.onclick = () => {
+  $$('.tabs button').forEach(x => x.classList.toggle('on',x===b));
+  $$('.pane').forEach(p => p.classList.toggle('on',p.id === 'p-' + b.dataset.tab));
+});
+$('#insp').addEventListener('input', e => {
+  const el = e.target, s = cur();
+  if (el.dataset.p) {
+    if (el.type === 'range' || el.type === 'color') rv(el);
+    sp(s,el.dataset.p,el.type==='checkbox'?el.checked:el.type==='range'?+el.value:el.value);
+    if (el.dataset.p === 'layout' || el.dataset.p === 'frame') sync();
+    if (el.dataset.p === 'font') loadFonts([el.value]);
+  } else if (el.dataset.t) {
+    tl(s,S.loc)[el.dataset.t] = el.value;
+    if (el.dataset.t === 'h') renderList();
+  } else return;
+  draw(); save();
+});
+$('#insp').addEventListener('click', e => { const a = e.target.dataset.al; if (a) { pushH(); cur().align = a; sync(); draw(); save(); } });
+$('#dz').onclick = () => $('#fi').click();
+$('#dz').onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); $('#fi').click(); } };
+$('#fi').onchange = e => { file(e.target.files[0]); e.target.value = ''; };
+['dragover','dragenter'].forEach(n => $('#dz').addEventListener(n, e => { e.preventDefault(); $('#dz').classList.add('ov'); }));
+['dragleave','drop'].forEach(n => $('#dz').addEventListener(n, e => { e.preventDefault(); $('#dz').classList.remove('ov'); }));
+$('#dz').addEventListener('drop', e => file(e.dataTransfer.files[0]));
+$('#ovl').onchange = imi;
+$('#clr').onclick = () => {
+  const s = cur(), k = $('#ovl').checked ? S.loc : '_';
+  if (!s.img[k]) return toast(L('tNothingClr'));
+  pushH(); delete s.img[k]; if (k !== '_') $('#ovl').checked = false;
+  skipImg = false; sync(); draw(); save(); toast(L('tCleared'));
+};
+$('#all').onclick = () => {
+  pushH(); const s = cur();
+  S.slides.forEach(o => {
+    ['layout','font','hs','color','align','frame','scale','ox','oy','tilt','shadow','fit','glare','aspect'].forEach(k => o[k] = s[k]);
+    o.bg = Object.assign({},s.bg);
+  });
+  draw(); save(); toast(L('tStyleAll'));
+};
+$('#mx').onclick = () => { mxb(); $('#m-mx').classList.add('on'); };
+$('#addLoc').onclick = () => { $('#mx').click(); $('#nl').focus(); };
+$('#nlb').onclick = addLocale; $('#nl').onkeydown = e => { if (e.key === 'Enter') addLocale(); }; $('#cpe').onclick = copyEmpty;
+$('#mxt').addEventListener('input', e => { const d = e.target.dataset; if (d.k) { tl(S.slides[+d.i],d.l)[d.k] = e.target.value; draw(); renderList(); sync(); save(); } });
+$('#mxt').addEventListener('click', e => { if (e.target.dataset.rm) removeLocale(e.target.dataset.rm); });
+$('#sv').onclick = saveJSON; $('#ld').onclick = () => $('#jf').click(); $('#jf').onchange = e => { loadJSON(e.target.files[0]); e.target.value = ''; };
+function closeMenu(){ $('#exm').classList.remove('on'); }
+$('#ex').onclick = e => {
+  e.stopPropagation(); updExpCnt();
+  const m = $('#exm');
+  if (m.classList.toggle('on')) {
+    const r = $('#ex').getBoundingClientRect();
+    m.style.top = r.bottom+6 + 'px';
+    m.style.right = Math.max(8,innerWidth-r.right) + 'px';
+  }
+};
+['dragover','drop'].forEach(n => document.addEventListener(n, e => e.preventDefault()));
+addEventListener('resize',closeMenu); addEventListener('scroll',closeMenu,true);
+$('#exm').onclick = e => {
+  const x = e.target.closest('button')?.dataset.x; if (!x) return;
+  $('#exm').classList.remove('on');
+  if (x === 'cur') runExport(exportSlide); else runExport(() => exportZip(x === 'all'));
+};
+document.addEventListener('click', e => {
+  if (!e.target.closest('.dd')) $('#exm').classList.remove('on');
+  if (e.target.hasAttribute('data-close') || e.target.classList.contains('md')) closeAll();
+});
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') { closeAll(); return; }
+  const k = e.key.toLowerCase(), ty = e.target.tagName, tt = e.target.type;
+  const typing = /INPUT|TEXTAREA|SELECT/.test(ty) && !['range','checkbox','color'].includes(tt);
+  if ((e.ctrlKey || e.metaKey) && k === 's') { e.preventDefault(); saveJSON(); return; }
+  if ((e.ctrlKey || e.metaKey) && (k === 'z' || k === 'y') && !typing) {
+    e.preventDefault(); if (k === 'y' || e.shiftKey) redo(); else undo(); return;
+  }
+  if (!typing && !$('#m-mx').classList.contains('on')) {
+    if (e.key === 'ArrowLeft' && S.sel > 0) sel(S.sel - 1);
+    else if (e.key === 'ArrowRight' && S.sel < S.slides.length - 1) sel(S.sel + 1);
+  }
+});
+$('#un').onclick = undo; $('#re').onclick = redo;
+
+/* Drag to reposition + reset */
+let dg = null;
+const st = $('#strip');
+st.addEventListener('pointerdown', e => {
+  const cv = e.target.closest('canvas');
+  if (!cv || e.button || !cv.parentElement.classList.contains('on') || cur().frame === 'bleed') return;
+  dg = {x:e.clientX, y:e.clientY, ox:cur().ox, oy:cur().oy, r:cv.getBoundingClientRect(), on:false};
+  cv.setPointerCapture(e.pointerId);
+});
+st.addEventListener('pointermove', e => {
+  if (!dg) return;
+  const dx = e.clientX-dg.x, dy = e.clientY-dg.y;
+  if (!dg.on && Math.hypot(dx,dy) < 4) return;
+  if (!dg.on) { pushH(); st.classList.add('dg'); }
+  dg.on = true;
+  const s = cur(), cl = v => Math.round(Math.max(-40,Math.min(40,v)));
+  s.ox = cl(dg.ox+dx/dg.r.width*100); s.oy = cl(dg.oy+dy/dg.r.height*100);
+  $$('#R [data-p="ox"],#R [data-p="oy"]').forEach(e => { e.value = s[e.dataset.p]; rv(e); });
+  draw();
+});
+const endDg = () => { if (dg && dg.on) save(); st.classList.remove('dg'); dg = null; };
+st.addEventListener('pointerup', endDg); st.addEventListener('pointercancel', endDg);
+$('#rst').onclick = () => { pushH(); Object.assign(cur(),{ox:0,oy:0,tilt:0,scale:100}); sync(); draw(); save(); };
+
+/* Undo / Redo (20 steps; images are referenced, not duplicated) */
+const REG = []; let HST, hi = 0, ht;
+function snap(){
+  return JSON.stringify(S,function(k,v){
+    if (this === S && ['sel','zoom','loc','safe'].includes(k)) return undefined;
+    if (typeof v === 'string' && v.startsWith('data:image')) {
+      let i = REG.indexOf(v); if (i < 0) i = REG.push(v)-1;
+      return '\0I' + i;
+    }
+    return v;
+  });
+}
+function pushH(){
+  clearTimeout(ht); const x = snap();
+  if (x === HST[hi]) return;
+  HST.length = hi+1; HST.push(x);
+  if (HST.length > 21) HST.shift();
+  hi = HST.length-1; updUR();
+}
+function commit(){ clearTimeout(ht); ht = setTimeout(pushH,350); }
+function updUR(){ $('#un').disabled = hi < 1; $('#re').disabled = hi >= HST.length-1; }
+function applyH(){
+  const d = JSON.parse(HST[hi],(k,v) => typeof v === 'string' && v.startsWith('\0I') ? REG[+v.slice(2)] : v);
+  S = norm(Object.assign(d,{sel:S.sel,zoom:S.zoom,loc:S.loc,safe:S.safe}));
+  HST[hi] = snap(); skipImg = false; full();
+  if ($('#m-mx').classList.contains('on')) mxb();
+  updUR();
+}
+function undo(){ pushH(); if (hi < 1) return; hi--; applyH(); }
+function redo(){ clearTimeout(ht); if (hi >= HST.length-1) return; hi++; applyH(); }
+
+HST = [snap()]; updUR();
+applyUI();
+full();
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(draw);
+</script>
+</body>
+</html>
